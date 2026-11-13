@@ -44,8 +44,9 @@ Inventario consume MessageUcoLab con su identidad de servicio. Crea la identidad
 seguridad, pide acceso a las rutas de consumo y pide al propietario en MessageUcoLab que asocie su
 Client ID al ambiente (**Identidades de servicio**). MessageUcoLab deduce la aplicación y el ambiente del
 token, así que no se configuran identificadores. El Client ID y el secreto van en un archivo `.env` en la raíz
-del proyecto, que `application.yml` lee con `spring.config.import` (sirve igual en IntelliJ y en la terminal).
-El `.env` está en `.gitignore`: nunca se sube a Git.
+del proyecto. Si Inventario corre en Docker, pásalo al contenedor con `env_file: .env` en su `docker-compose.yml`;
+si corre directo con Maven, `application.yml` lo lee con `spring.config.import`. El `.env` está en `.gitignore`:
+nunca se sube a Git.
 
 ```properties
 MESSAGEUCOLAB_URL=http://localhost:8000

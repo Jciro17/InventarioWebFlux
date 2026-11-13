@@ -4,8 +4,8 @@ server:
 spring:
   application:
     name: inventario-webflux
-  # Lee el archivo .env de la carpeta del proyecto (Client ID, secreto…). Funciona igual en IntelliJ y en la
-  # terminal. El .env está en .gitignore: nunca se sube a Git.
+  # Si existe, lee el archivo .env de la carpeta del proyecto (Client ID, secreto…). En Docker los mismos valores
+  # llegan con env_file. El .env está en .gitignore: nunca se sube a Git.
   config:
     import: optional:file:.env[.properties]
 

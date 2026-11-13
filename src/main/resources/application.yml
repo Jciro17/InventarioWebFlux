@@ -4,6 +4,10 @@ server:
 spring:
   application:
     name: inventario-webflux
+  # Lee el archivo .env de la carpeta del proyecto (Client ID, secreto…). Funciona igual en IntelliJ y en la
+  # terminal. El .env está en .gitignore: nunca se sube a Git.
+  config:
+    import: optional:file:.env[.properties]
 
 # Cliente de MessageUcoLab. La aplicación y el ambiente los deduce MessageUcoLab del client_id de la identidad.
 messageucolab:

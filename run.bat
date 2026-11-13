@@ -1,8 +1,7 @@
 @echo off
 REM Inventario UCO en http://localhost:8081
-REM Antes define MESSAGEUCOLAB_APPLICATION_ID y MESSAGEUCOLAB_ENVIRONMENT_ID (ver README.md)
-IF "%MESSAGEUCOLAB_APPLICATION_ID%"=="" ECHO [AVISO] Falta MESSAGEUCOLAB_APPLICATION_ID: los mensajes usaran el texto de respaldo
-IF "%MESSAGEUCOLAB_ENVIRONMENT_ID%"=="" ECHO [AVISO] Falta MESSAGEUCOLAB_ENVIRONMENT_ID: los mensajes usaran el texto de respaldo
+REM El Client ID y el secreto de la identidad de servicio se leen del archivo .env (ver README.md)
+IF NOT EXIST ".env" ECHO [AVISO] Falta el archivo .env con MESSAGEUCOLAB_CLIENT_ID y MESSAGEUCOLAB_CLIENT_SECRET
 IF EXIST "mvnw.cmd" (
     CALL mvnw.cmd spring-boot:run
 ) ELSE (

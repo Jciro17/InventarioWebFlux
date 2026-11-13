@@ -43,14 +43,18 @@ GitHub Packages. No requiere instalar el cliente experimental ni un SNAPSHOT loc
 Inventario consume MessageUcoLab con su identidad de servicio. Crea la identidad en el componente de
 seguridad, pide acceso a las rutas de consumo y pide al propietario en MessageUcoLab que asocie su
 Client ID al ambiente (**Identidades de servicio**). MessageUcoLab deduce la aplicación y el ambiente del
-token, así que no se configuran identificadores. El Client ID y el secreto llegan por variables de entorno,
-nunca en un archivo versionado:
+token, así que no se configuran identificadores. El Client ID y el secreto van en un archivo `.env` en la raíz
+del proyecto, que `application.yml` lee con `spring.config.import` (sirve igual en IntelliJ y en la terminal).
+El `.env` está en `.gitignore`: nunca se sube a Git.
 
-```bat
-set MESSAGEUCOLAB_CLIENT_ID=<client id de la identidad>
-set MESSAGEUCOLAB_CLIENT_SECRET=<secreto de la identidad>
-run.bat
+```properties
+MESSAGEUCOLAB_URL=http://localhost:8000
+MESSAGEUCOLAB_CLIENT_ID=<client id de la identidad>
+MESSAGEUCOLAB_CLIENT_SECRET=<secreto de la identidad>
+KEYCLOAK_TOKEN_URI=http://keycloak.localhost:19090/realms/security-baseline/protocol/openid-connect/token
 ```
+
+Las variables de entorno con esos mismos nombres (por ejemplo, desde Doppler) tienen prioridad sobre el `.env`.
 
 Para descargar las dependencias privadas de GitHub Packages, Maven usa `.mvn/settings.xml` con
 `GITHUB_PACKAGES_USER` y `GITHUB_PACKAGES_TOKEN` (permiso `read:packages`). No guardes sus valores
